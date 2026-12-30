@@ -1,26 +1,30 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>The Dissection Journal | Taylored Harmony</title>
-    <meta name="description" content="The Dissection Journal: a 31-day protocol for dismantling old patterns and rebuilding yourself through shape and spoken word." />
-    <meta name="robots" content="index, follow" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
-    <script>
-      (function () {
-        var journalPath = "/journal";
-        if (window.location.pathname !== journalPath || window.location.search || window.location.hash) {
-          window.history.replaceState(null, "", journalPath);
-        }
-      })();
-    </script>
-    <script type="module" crossorigin src="/assets/index-CKeowdz0.js?v=merkaba-template"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CcrnmmmR.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="theme-color" content="#f7f1e5" />
+<title>Private Entry | Taylored Harmony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<style id="entry-styles">
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f7f1e5;color:#3a2c24;font-family:"EB Garamond",Georgia,serif}.entry-shell{width:min(100% - 2rem,31rem);min-height:100vh;margin:auto;display:grid;place-items:center;padding:2rem 0}.entry-card{width:100%;padding:2.8rem 1.6rem;text-align:center;border-top:1px solid #d8c8a8;border-bottom:1px solid #d8c8a8}.brand{color:#8d6a2f;font:500 .85rem "Cinzel",serif;letter-spacing:.24em;text-transform:uppercase}h1{font:500 clamp(1.65rem,7vw,2.25rem) "Cinzel",serif;line-height:1.3;margin:1.3rem 0}.intro{color:#796b5d;font-size:1.2rem;line-height:1.55;margin:1rem 0 2rem}label{display:block;font:500 .75rem "Cinzel",serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.65rem}input{width:100%;min-height:3.25rem;padding:.7rem;border:1px solid #b69048;border-radius:0;font-size:1.2rem;background:#fffdf7;color:#3a2c24;text-align:center}input:focus{outline:3px solid #ddccaa;outline-offset:2px}button{width:100%;min-height:3.25rem;margin-top:1rem;padding:.8rem;border:1px solid #8d6a2f;background:#b69048;color:white;font:600 .8rem "Cinzel",serif;letter-spacing:.12em;cursor:pointer}button:hover{background:#8d6a2f}button:disabled{opacity:.7;cursor:wait}.status{min-height:1.5rem;font-size:1rem;line-height:1.4;color:#796b5d}.status.error{color:#8b3f38}.fine-print{margin-top:2rem;color:#796b5d;font-size:.95rem;font-style:italic}
+</style>
+</head>
+<body>
+<main class="entry-shell"><section class="entry-card" aria-labelledby="entry-title"><p class="brand">Taylored Harmony</p><h1 id="entry-title">Private Journal</h1><p class="intro">Enter your access code to open the Dissection Journal.</p><form id="access-form" novalidate><label for="access-code">Access code</label><input id="access-code" name="access-code" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required /><button id="access-button" type="submit">Enter Journal</button><p id="access-status" class="status" aria-live="polite"></p></form><p class="fine-print">This space is intended for invited readers.</p></section></main>
+<div id="root"></div>
+<script>
+(function(){
+var ACCESS_KEY="tayloredHarmonyJournalAccess", EXPECTED_HASH="7bdb2b3430f5b941b9628c9501a895c02c2e01d7e1dba0e753bd0511b953e2df";
+var form=document.getElementById("access-form"), input=document.getElementById("access-code"), button=document.getElementById("access-button"), status=document.getElementById("access-status"), busy=false;
+function setStatus(message,error){status.textContent=message;status.className="status"+(error?" error":"");}
+function openJournal(){document.title="The Dissection Journal | Taylored Harmony";history.replaceState(null,"","/journal");document.querySelector(".entry-shell").remove();document.getElementById("entry-styles").remove();var css=document.createElement("link");css.rel="stylesheet";css.crossOrigin="";css.href="/assets/index-CcrnmmmR.css";document.head.appendChild(css);var app=document.createElement("script");app.type="module";app.crossOrigin="";app.src="/assets/index-CKeowdz0.js?v=merkaba-template";app.onerror=function(){document.getElementById("root").textContent="The Journal could not load. Please refresh this page to try again.";};document.body.appendChild(app);}
+try{if(sessionStorage.getItem(ACCESS_KEY)==="granted"){openJournal();return;}}catch(error){}
+form.addEventListener("submit",async function(event){event.preventDefault();if(busy)return;if(!input.value){setStatus("Enter the access code to continue.",true);input.focus();return;}if(!window.crypto||!window.crypto.subtle){setStatus("Please open this page in an updated browser using HTTPS.",true);return;}busy=true;button.disabled=true;setStatus("Verifying access…",false);try{var bytes=new TextEncoder().encode(input.value), digest=await crypto.subtle.digest("SHA-256",bytes), hash=Array.from(new Uint8Array(digest)).map(function(byte){return byte.toString(16).padStart(2,"0");}).join("");if(hash===EXPECTED_HASH){input.value="";try{sessionStorage.setItem(ACCESS_KEY,"granted");}catch(error){}openJournal();}else{input.value="";setStatus("That access code was not recognized. Please try again.",true);input.focus();}}catch(error){setStatus("We could not verify the access code. Please try again.",true);}finally{busy=false;button.disabled=false;}});
+})();
+</script>
+</body>
 </html>
